@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}โปรไฟล์ | House@Project{% endblock %}
+
+{% block extra_head %}
+<style>
+  .profile-header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .profile-avatar {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    border: 4px solid white;
+    background: var(--gradient-sunset);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .profile-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .profile-decorations {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+  }
+
+  .decoration-item {
+    width: 100px;
+    height: 100px;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .decoration-item:nth-child(1) {
+    animation-delay: 0s;
+  }
+
+  .decoration-item:nth-child(2) {
+    animation-delay: 1s;
+  }
+
+  .decoration-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+  }
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="profile-header">
+  <div class="profile-avatar">
+    <img
+      src="https://api.dicebear.com/7.x/bottts/svg?seed={{ request.user.username }}&backgroundColor=b6e3f4,c0aede,d1d4f9"
+      alt="Avatar">
+  </div>
+  <h1 class="page-title" style="margin-bottom: 10px;">สวัสดี, {{ request.user.username }}! 👋</h1>
+  <p class="page-sub">ยินดีต้อนรับสู่ House@Project</p>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <div class="card-title">👤 ข้อมูลผู้ใช้</div>
+    <div class="card-text" style="margin-bottom: 8px;">
+      <strong>Username:</strong> {{ request.user.username }}
+    </div>
+    <div class="card-text" style="margin-bottom: 8px;">
+      <strong>Email:</strong> {{ request.user.email|default:'-' }}
+    </div>
+    <div class="card-text">
+      <strong>Role:</strong>
+      <span class="badge {% if is_admin %}badge--primary{% else %}badge--pending{% endif %}">
+        {{ request.user.profile.role }}
+      </span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⚡ เมนูด่วน</div>
+    <div class="actions" style="flex-direction: column; align-items: stretch;">
+      <a class="btn btn-outline" href="{% url 'catalog:house_design_list' %}">📚 ดูแบบบ้าน</a>
+      <a class="btn btn-outline" href="{% url 'designs:design_request_list' %}">✏️ งานออกแบบ</a>
+      <a class="btn btn-outline" href="{% url 'quotes:quote_list' %}">💰 ใบเสนอราคา</a>
+      <a class="btn btn-outline" href="{% url 'construction:project_list' %}">🏗️ งานก่อสร้าง</a>
+      <a class="btn btn-outline" href="{% url 'chat:room_list' %}">💬 แชท</a>
+      {% if is_admin %}
+      <a class="btn btn-primary" href="{% url 'admin_dashboard:dashboard' %}">⚙️ Admin Dashboard</a>
+      {% endif %}
+    </div>
+
+    <hr class="divider" />
+
+    <form method="post" action="{% url 'accounts:logout' %}">
+      {% csrf_token %}
+      <button class="btn btn-danger-outline" type="submit" style="width: 100%;">🚪 ออกจากระบบ</button>
+    </form>
+  </div>
+</div>
+
+<div class="profile-decorations">
+  <div class="decoration-item">
+    <img src="https://api.dicebear.com/7.x/shapes/svg?seed=house&backgroundColor=ffd5dc,ffdfbf,c0aede"
+      alt="Decoration 1">
+  </div>
+  <div class="decoration-item">
+    <img src="https://api.dicebear.com/7.x/shapes/svg?seed=home&backgroundColor=d1d4f9,ffd5dc,b6e3f4"
+      alt="Decoration 2">
+  </div>
+</div>
+{% endblock %}

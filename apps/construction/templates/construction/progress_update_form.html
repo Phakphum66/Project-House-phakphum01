@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}อัปเดตความคืบหน้า{% endblock %}
+
+{% block content %}
+  <div class="page-head">
+    <div>
+      <h1 class="page-title">อัปเดตความคืบหน้า</h1>
+      <p class="page-sub">เพิ่มเปอร์เซ็นต์ ความคืบหน้า และรูปประกอบ (ถ้ามี)</p>
+    </div>
+    <div>
+      <a class="btn btn-outline" href="javascript:history.back()">กลับ</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="btn btn-primary" type="submit">บันทึก</button>
+    </form>
+  </div>
+{% endblock %}

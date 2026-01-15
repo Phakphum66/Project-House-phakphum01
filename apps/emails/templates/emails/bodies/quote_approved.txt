@@ -1,0 +1,6 @@
+ใบเสนอราคา #{{ quote.pk }} ได้รับการอนุมัติแล้ว
+
+แบบบ้าน: {{ quote.house_design.name }}
+ลูกค้า: {{ quote.user.username }}
+
+ดูรายละเอียด: {{ quote_detail_url }}

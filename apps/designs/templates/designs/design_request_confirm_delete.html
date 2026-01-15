@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}ลบงานออกแบบ{% endblock %}
+
+{% block content %}
+  <div class="page-head">
+    <div>
+      <h1 class="page-title">ยืนยันการลบ</h1>
+      <p class="page-sub">การลบจะไม่สามารถกู้คืนได้</p>
+    </div>
+    <div>
+      <a class="btn btn-outline" href="{% url 'designs:design_request_detail' object.pk %}">กลับ</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">ต้องการลบรายการนี้ใช่ไหม?</div>
+    <div class="card-text">{{ object.name }}</div>
+
+    <div class="actions mt-14">
+      <a class="btn btn-outline" href="{% url 'designs:design_request_detail' object.pk %}">ยกเลิก</a>
+      <form method="post">
+        {% csrf_token %}
+        <button class="btn btn-danger-outline" type="submit">ยืนยันลบ</button>
+      </form>
+    </div>
+  </div>
+{% endblock %}

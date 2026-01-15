@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="th">
+  <body>
+    <p>มีการส่งงานออกแบบใหม่ในระบบ</p>
+    <ul>
+      <li><strong>ผู้ใช้:</strong> {{ user.username }}</li>
+      <li><strong>ชื่อ:</strong> {{ design.name }}</li>
+    </ul>
+    {% if design.description %}
+      <p><strong>รายละเอียด:</strong><br />{{ design.description|linebreaksbr }}</p>
+    {% endif %}
+    <p><a href="{{ designs_list_url }}">ดูรายการงานออกแบบ</a></p>
+  </body>
+</html>

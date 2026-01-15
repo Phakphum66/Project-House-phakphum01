@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}ใบเสนอราคา #{{ quote.pk }}{% endblock %}
+
+{% block content %}
+  <div class="page-head">
+    <div>
+      <h1 class="page-title">ใบเสนอราคา #{{ quote.pk }}</h1>
+      <p class="page-sub">สถานะ: <span class="status status--{{ quote.status }}">{{ quote.status }}</span></p>
+    </div>
+    <div>
+      <a class="btn btn-outline" href="{% url 'quotes:quote_list' %}">กลับรายการ</a>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-title">แบบบ้าน</div>
+      <div>
+        <a href="{% url 'catalog:house_design_detail' quote.house_design.pk %}">{{ quote.house_design.name }}</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">รายละเอียดเพิ่มเติม</div>
+      <div class="card-text">{{ quote.notes|linebreaksbr }}</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">เอกสารสัญญา (PDF)</div>
+      {% if quote.contract_pdf %}
+        <div class="mt-10">
+          <a class="btn btn-outline" href="{{ quote.contract_pdf.url }}" target="_blank" rel="noreferrer">ดาวน์โหลด/เปิด PDF</a>
+        </div>
+      {% else %}
+        <div class="card-text">ยังไม่มี (จะสร้างเมื่ออนุมัติ)</div>
+      {% endif %}
+
+      {% if is_admin %}
+        {% if quote.status != 'approved' %}
+          <div class="mt-12">
+            <form method="post" action="{% url 'quotes:quote_approve' quote.pk %}">
+              {% csrf_token %}
+              <button class="btn btn-primary" type="submit">อนุมัติ</button>
+            </form>
+          </div>
+        {% endif %}
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

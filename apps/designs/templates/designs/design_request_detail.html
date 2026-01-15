@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}{{ design.name }}{% endblock %}
+
+{% block content %}
+  <div class="page-head">
+    <div>
+      <h1 class="page-title">{{ design.name }}</h1>
+      <p class="page-sub">ดูรายละเอียดและไฟล์แนบของงานออกแบบ</p>
+    </div>
+    <div>
+      <a class="btn btn-outline" href="{% url 'designs:design_request_list' %}">กลับรายการ</a>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-title">รายละเอียด</div>
+      <div class="card-text">{{ design.description|linebreaksbr }}</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">ภาพประกอบ</div>
+      {% if design.image %}
+        <img class="media-img media-img-md" src="{{ design.image.url }}" alt="{{ design.name }}" />
+      {% else %}
+        <div class="card-text">-</div>
+      {% endif %}
+    </div>
+
+    <div class="card">
+      <div class="card-title">แปลน/ไฟล์แนบ</div>
+      {% if design.floor_plan %}
+        <div class="mt-10">
+          <a class="btn btn-outline" href="{{ design.floor_plan.url }}" target="_blank" rel="noreferrer">ดาวน์โหลด/เปิดไฟล์</a>
+        </div>
+      {% else %}
+        <div class="card-text">-</div>
+      {% endif %}
+    </div>
+
+    <div class="card">
+      <div class="card-title">การจัดการ</div>
+      <div class="actions mt-10">
+        <a class="btn btn-outline" href="{% url 'designs:design_request_edit' design.pk %}">แก้ไข</a>
+        <a class="btn btn-danger-outline" href="{% url 'designs:design_request_delete' design.pk %}">ลบ</a>
+      </div>
+    </div>
+  </div>
+{% endblock %}

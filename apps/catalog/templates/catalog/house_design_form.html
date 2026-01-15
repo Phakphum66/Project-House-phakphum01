@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}จัดการแบบบ้าน{% endblock %}
+
+{% block content %}
+  <div class="page-head">
+    <div>
+      <p class="page-sub"><a href="{% url 'catalog:house_design_list' %}">← กลับรายการแบบบ้าน</a></p>
+      <h1 class="page-title">จัดการแบบบ้าน</h1>
+      <p class="page-sub">กรอกข้อมูลให้ครบ และอัปโหลดรูป/ไฟล์แปลน</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <div class="actions">
+        <button class="btn btn-primary" type="submit">บันทึก</button>
+        <a class="btn btn-outline" href="{% url 'catalog:house_design_list' %}">ยกเลิก</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}

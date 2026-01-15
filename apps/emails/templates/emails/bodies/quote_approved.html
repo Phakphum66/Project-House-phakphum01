@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="th">
+  <body>
+    <p><strong>ใบเสนอราคา #{{ quote.pk }}</strong> ได้รับการอนุมัติแล้ว</p>
+    <ul>
+      <li><strong>แบบบ้าน:</strong> {{ quote.house_design.name }}</li>
+      <li><strong>ลูกค้า:</strong> {{ quote.user.username }}</li>
+    </ul>
+    <p><a href="{{ quote_detail_url }}">ดูรายละเอียดใบเสนอราคา</a></p>
+  </body>
+</html>

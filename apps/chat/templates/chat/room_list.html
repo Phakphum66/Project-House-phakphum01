@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}ห้องแชท{% endblock %}
+
+{% block content %}
+  <div class="page-head">
+    <div>
+      <h1 class="page-title">ห้องแชท</h1>
+      <p class="page-sub">ติดต่อพูดคุยกับทีมงานได้ในห้องของคุณ</p>
+    </div>
+    <div>
+      <a class="btn btn-primary" href="{% url 'chat:room_add' %}">+ สร้างห้องแชท</a>
+    </div>
+  </div>
+
+  <div class="card mb-14">
+    {% if is_admin %}
+      <span class="badge">โหมด Admin: เห็นทุกห้อง</span>
+    {% else %}
+      <span class="badge">โหมด User: เห็นเฉพาะห้องที่เป็นสมาชิก</span>
+    {% endif %}
+  </div>
+
+  <div class="list">
+    {% for r in rooms %}
+      <div class="card">
+        <div class="card-title">{{ r.name|default:"ChatRoom" }} #{{ r.pk }}</div>
+        <div class="mt-12">
+          <a class="btn btn-outline" href="{% url 'chat:room_detail' r.pk %}">เข้าไปแชท</a>
+        </div>
+      </div>
+    {% empty %}
+      <div class="card empty-state">
+        <div class="card-title">ยังไม่มีห้องแชท</div>
+        <div class="card-text">สร้างห้องเพื่อเริ่มต้นการสนทนา</div>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}

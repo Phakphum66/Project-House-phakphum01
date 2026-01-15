@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="th">
+  <body>
+    <p>มีการอัปเดตความคืบหน้าโครงการก่อสร้าง</p>
+    <ul>
+      <li><strong>Quote:</strong> #{{ quote.pk }}</li>
+      <li><strong>เปอร์เซ็นต์:</strong> {{ update.percent }}%</li>
+    </ul>
+    {% if update.note %}
+      <p><strong>หมายเหตุ:</strong><br />{{ update.note|linebreaksbr }}</p>
+    {% endif %}
+    <p><a href="{{ project_detail_url }}">ดูรายละเอียดโครงการ</a></p>
+  </body>
+</html>

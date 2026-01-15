@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}ใบเสนอราคา{% endblock %}
+
+{% block content %}
+  <div class="page-head">
+    <div>
+      <h1 class="page-title">ใบเสนอราคา</h1>
+      <p class="page-sub">ติดตามสถานะและเปิดดูรายละเอียดได้ทันที</p>
+    </div>
+    <div>
+      <a class="btn btn-primary" href="{% url 'quotes:quote_add' %}">+ ขอใบเสนอราคา</a>
+    </div>
+  </div>
+
+  <div class="list">
+    {% for q in quotes %}
+      <div class="card">
+        <div class="card-title">ใบเสนอราคา #{{ q.pk }}</div>
+        <div class="card-text">แบบบ้าน: {{ q.house_design.name }}</div>
+        <div class="card-text">สถานะ: <span class="status status--{{ q.status }}">{{ q.status }}</span></div>
+        <div class="mt-12">
+          <a class="btn btn-outline" href="{% url 'quotes:quote_detail' q.pk %}">ดูรายละเอียด</a>
+        </div>
+      </div>
+    {% empty %}
+      <div class="card empty-state">
+        <div class="card-title">ยังไม่มีใบเสนอราคา</div>
+        <div class="card-text">เริ่มต้นได้ด้วยการกด “ขอใบเสนอราคา” ด้านบน</div>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}

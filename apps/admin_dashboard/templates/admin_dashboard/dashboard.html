@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+  <div class="page-head">
+    <div>
+      <h1 class="page-title">Admin Dashboard</h1>
+      <p class="page-sub">สรุปข้อมูลระบบสำหรับผู้ดูแล</p>
+    </div>
+    <div class="actions actions-end">
+      <a class="btn btn-outline" href="{% url 'admin:index' %}">Django Admin</a>
+    </div>
+  </div>
+
+  <section class="grid">
+    <div class="card">
+      <div class="card-title">จำนวนผู้ใช้</div>
+      <div class="stat-number">{{ user_count }}</div>
+      <div class="card-text">ผู้ใช้ทั้งหมดในระบบ</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">ใบเสนอราคา</div>
+      <div class="stat-number">{{ quote_count }}</div>
+      <div class="card-text">Pending: {{ quote_pending_count }} | Approved: {{ quote_approved_count }}</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">โครงการก่อสร้าง</div>
+      <div class="stat-number">{{ construction_project_count }}</div>
+      <div class="card-text">โปรเจกต์ที่ถูกสร้างจาก Quote approved</div>
+    </div>
+  </section>
+
+  <div class="card mt-16">
+    <div class="card-title">ลิงก์ระบบ</div>
+    <div class="card-text mb-10">ไปยังส่วนงานหลักอย่างรวดเร็ว</div>
+    <div class="actions">
+      <a class="btn btn-outline" href="{% url 'quotes:quote_list' %}">Quotes</a>
+      <a class="btn btn-outline" href="{% url 'construction:project_list' %}">Construction</a>
+      <a class="btn btn-outline" href="{% url 'catalog:house_design_list' %}">Catalog</a>
+      <a class="btn btn-outline" href="{% url 'designs:design_request_list' %}">Designs</a>
+      <a class="btn btn-outline" href="{% url 'chat:room_list' %}">Chat</a>
+    </div>
+  </div>
+{% endblock %}

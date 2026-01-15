@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <title>Contract PDF</title>
+    <style>
+      body { font-family: DejaVu Sans, sans-serif; font-size: 12px; }
+      h1 { font-size: 18px; }
+      .muted { color: #666; }
+      .box { border: 1px solid #333; padding: 10px; margin-top: 10px; }
+      .sign { margin-top: 30px; }
+    </style>
+  </head>
+  <body>
+    <h1>สัญญา/ใบเสนอราคา</h1>
+    <p class="muted">เอกสารนี้สร้างจากระบบอัตโนมัติ</p>
+
+    <div class="box">
+      <p><strong>เลขที่:</strong> #{{ quote.pk }}</p>
+      <p><strong>ลูกค้า:</strong> {{ quote.user.username }}</p>
+      <p><strong>แบบบ้าน:</strong> {{ quote.house_design.name }}</p>
+      <p><strong>สถานะ:</strong> {{ quote.status }}</p>
+      <p><strong>วันที่:</strong> {{ quote.updated_at }}</p>
+    </div>
+
+    <div class="box">
+      <p><strong>รายละเอียดเพิ่มเติม</strong></p>
+      <p>{{ quote.notes|linebreaksbr }}</p>
+    </div>
+
+    <p class="sign">ลงชื่อ ____________________ (ผู้รับเหมา/ผู้ออกแบบ)</p>
+    <p>ลงชื่อ ____________________ (ลูกค้า)</p>
+  </body>
+</html>

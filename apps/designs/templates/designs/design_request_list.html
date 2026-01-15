@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}งานออกแบบของฉัน{% endblock %}
+
+{% block content %}
+  <div class="page-head">
+    <div>
+      <h1 class="page-title">งานออกแบบ</h1>
+      <p class="page-sub">ส่งข้อมูล/ไฟล์แนบเพื่อให้ทีมงานเริ่มออกแบบได้ทันที</p>
+    </div>
+    <div>
+      <a class="btn btn-primary" href="{% url 'designs:design_request_add' %}">+ ส่งงานออกแบบใหม่</a>
+    </div>
+  </div>
+
+  <div class="list">
+    {% for d in designs %}
+      <div class="card">
+        <div class="card-title">{{ d.name }}</div>
+        <div class="card-text">สร้างเมื่อ: {{ d.created_at }}</div>
+        <div class="mt-12">
+          <a class="btn btn-outline" href="{% url 'designs:design_request_detail' d.pk %}">ดูรายละเอียด</a>
+        </div>
+      </div>
+    {% empty %}
+      <div class="card empty-state">
+        <div class="card-title">ยังไม่มีงานออกแบบ</div>
+        <div class="card-text">เริ่มต้นด้วยการกด “ส่งงานออกแบบใหม่”</div>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}

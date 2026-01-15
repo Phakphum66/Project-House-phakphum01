@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}โครงการก่อสร้าง{% endblock %}
+
+{% block content %}
+  <div class="page-head">
+    <div>
+      <h1 class="page-title">โครงการก่อสร้าง</h1>
+      <p class="page-sub">ติดตามความคืบหน้าและดูรายละเอียดรายโครงการ</p>
+    </div>
+  </div>
+
+  <div class="list">
+    {% for p in projects %}
+      <div class="card">
+        <div class="card-title">โครงการ #{{ p.pk }}</div>
+        <div class="card-text">อ้างอิง Quote #{{ p.quote.pk }} — {{ p.quote.house_design.name }}</div>
+        <div class="mt-12">
+          <a class="btn btn-outline" href="{% url 'construction:project_detail' p.pk %}">ดูรายละเอียด</a>
+        </div>
+      </div>
+    {% empty %}
+      <div class="card empty-state">
+        <div class="card-title">ยังไม่มีโครงการก่อสร้าง</div>
+        <div class="card-text">โครงการจะถูกสร้างหลังใบเสนอราคาได้รับการอนุมัติ</div>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}

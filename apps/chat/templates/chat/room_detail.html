@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}ห้องแชท{% endblock %}
+
+{% block content %}
+  <div class="page-head">
+    <div>
+      <h1 class="page-title">{{ room.name|default:"ChatRoom" }} #{{ room.pk }}</h1>
+      <p class="page-sub">ข้อความล่าสุดและการส่งข้อความใหม่</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-outline" href="{% url 'chat:room_list' %}">กลับรายการ</a>
+      {% if is_admin %}
+        <span class="badge">Admin: เข้าถึงได้ทุกห้อง</span>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card span-full">
+      <div class="card-title">ข้อความ</div>
+      <div class="chat-stack">
+        {% for m in messages %}
+          <div class="chat-msg">
+            <div class="chat-msg-head">
+              <strong>{{ m.sender.username }}</strong>
+              <span class="card-text">{{ m.created_at }}</span>
+            </div>
+            <div class="mt-6">{{ m.content|linebreaksbr }}</div>
+          </div>
+        {% empty %}
+          <div class="card empty-state">
+            <div class="card-text">ยังไม่มีข้อความ</div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="card span-full">
+      <div class="card-title">ส่งข้อความ</div>
+      <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-primary" type="submit">ส่ง</button>
+      </form>
+    </div>
+  </div>
+{% endblock %}

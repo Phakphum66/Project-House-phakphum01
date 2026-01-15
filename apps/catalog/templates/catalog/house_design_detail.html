@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}{{ design.name }}{% endblock %}
+
+{% block content %}
+  <div class="page-head">
+    <div>
+      <p class="page-sub"><a href="{% url 'catalog:house_design_list' %}">← กลับรายการแบบบ้าน</a></p>
+      <h1 class="page-title">{{ design.name }}</h1>
+      {% if design.description %}
+        <p class="page-sub">{{ design.description|linebreaksbr }}</p>
+      {% endif %}
+    </div>
+
+    <div class="actions actions-end">
+      {% if request.user.is_authenticated %}
+        <a class="btn btn-outline" href="{% url 'quotes:quote_add' %}">ขอใบเสนอราคา</a>
+        <a class="btn btn-primary" href="{% url 'designs:design_request_add' %}">ส่งคำขอออกแบบ</a>
+      {% else %}
+        <a class="btn btn-primary" href="{% url 'accounts:login' %}">เข้าสู่ระบบเพื่อดำเนินการต่อ</a>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-title">รูปภาพประกอบ</div>
+      {% if design.cover %}
+        <img class="media-img" src="{{ design.cover.url }}" alt="{{ design.name }}" />
+      {% else %}
+        <div class="card-text">-</div>
+      {% endif %}
+    </div>
+
+    <div class="card">
+      <div class="card-title">ไฟล์แปลน</div>
+      {% if design.floor_plan %}
+        <p class="card-text">ดาวน์โหลด/เปิดไฟล์แปลนเพื่อดูรายละเอียด</p>
+        <a class="btn btn-outline" href="{{ design.floor_plan.url }}" target="_blank" rel="noreferrer">เปิดไฟล์แปลน</a>
+      {% else %}
+        <div class="card-text">-</div>
+      {% endif %}
+
+      {% if is_admin %}
+        <hr class="divider" />
+        <div class="actions">
+          <a class="btn btn-outline" href="{% url 'catalog:house_design_edit' design.pk %}">แก้ไข</a>
+          <a class="btn btn-danger-outline" href="{% url 'catalog:house_design_delete' design.pk %}">ลบ</a>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

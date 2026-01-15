@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}โครงการ #{{ project.pk }}{% endblock %}
+
+{% block content %}
+  <div class="page-head">
+    <div>
+      <h1 class="page-title">โครงการก่อสร้าง #{{ project.pk }}</h1>
+      <p class="page-sub">ดูรายละเอียดและความคืบหน้า</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-outline" href="{% url 'construction:project_list' %}">กลับรายการ</a>
+      {% if is_admin %}
+        <a class="btn btn-primary" href="{% url 'construction:progress_add' project.pk %}">+ เพิ่มอัปเดตความคืบหน้า</a>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-title">อ้างอิงใบเสนอราคา</div>
+      <div class="card-text">
+        Quote: <a href="{% url 'quotes:quote_detail' project.quote.pk %}">#{{ project.quote.pk }}</a>
+      </div>
+      <div class="card-text">แบบบ้าน: {{ project.quote.house_design.name }}</div>
+      <div class="card-text">ลูกค้า: {{ project.quote.user.username }}</div>
+    </div>
+
+    <div class="card span-full">
+      <div class="card-title">ความคืบหน้า</div>
+      <div class="list mt-12">
+        {% for u in project.progress_updates.all %}
+          <div class="card">
+            <div class="card-title">{{ u.percent }}% <span class="card-text fw-400">— {{ u.created_at }}</span></div>
+            {% if u.note %}
+              <div class="card-text">{{ u.note|linebreaksbr }}</div>
+            {% endif %}
+            {% if u.image %}
+              <div class="mt-10">
+                <img class="media-img media-img-lg" src="{{ u.image.url }}" alt="progress" />
+              </div>
+            {% endif %}
+          </div>
+        {% empty %}
+          <div class="card empty-state">
+            <div class="card-text">ยังไม่มีการอัปเดตความคืบหน้า</div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+{% endblock %}

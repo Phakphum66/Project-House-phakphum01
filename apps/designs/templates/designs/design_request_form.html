@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}ส่งงานออกแบบ{% endblock %}
+
+{% block content %}
+  <div class="page-head">
+    <div>
+      <h1 class="page-title">ส่ง/แก้ไข งานออกแบบ</h1>
+      <p class="page-sub">แนบรูป/ไฟล์แปลนได้ (ถ้ามี) เพื่อช่วยการประเมิน</p>
+    </div>
+    <div>
+      <a class="btn btn-outline" href="{% url 'designs:design_request_list' %}">กลับรายการ</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="btn btn-primary" type="submit">บันทึก</button>
+    </form>
+  </div>
+{% endblock %}

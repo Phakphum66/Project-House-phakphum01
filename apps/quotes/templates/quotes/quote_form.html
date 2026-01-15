@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}ขอใบเสนอราคา{% endblock %}
+
+{% block content %}
+  <div class="page-head">
+    <div>
+      <h1 class="page-title">ขอใบเสนอราคา</h1>
+      <p class="page-sub">กรอกข้อมูลสั้น ๆ เพื่อให้ทีมงานประเมินราคา</p>
+    </div>
+    <div>
+      <a class="btn btn-outline" href="{% url 'quotes:quote_list' %}">กลับรายการ</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="btn btn-primary" type="submit">ส่งคำขอ</button>
+    </form>
+  </div>
+{% endblock %}

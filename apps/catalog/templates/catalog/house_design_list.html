@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}รายการแบบบ้าน{% endblock %}
+
+{% block content %}
+  <div class="page-head">
+    <div>
+      <h1 class="page-title">รายการแบบบ้าน</h1>
+      <p class="page-sub">เลือกแบบบ้านเพื่อดูรายละเอียดและไฟล์แปลน</p>
+    </div>
+
+    <div>
+      {% if is_admin %}
+        <a class="btn btn-primary" href="{% url 'catalog:house_design_add' %}">+ เพิ่มแบบบ้าน</a>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="list">
+    {% for d in designs %}
+      <a class="card" href="{% url 'catalog:house_design_detail' d.pk %}">
+        <div class="card-title">{{ d.name }}</div>
+        <div class="card-text">กดเพื่อดูรายละเอียด</div>
+      </a>
+    {% empty %}
+      <div class="card empty-state">
+        <div class="card-title">ยังไม่มีแบบบ้าน</div>
+        <div class="card-text">แอดมินสามารถเพิ่มแบบบ้านใหม่ได้</div>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}

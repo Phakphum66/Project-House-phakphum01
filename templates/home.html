@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}หน้าแรก | House@Project{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="card hero-card">
+    <p class="kicker">🏠 House@Project</p>
+    <h1 class="hero-title">
+      <span class="reveal-line">สร้างบ้านในฝัน</span>
+      <span class="reveal-line">ง่ายกว่าที่คิด</span>
+    </h1>
+    <p class="hero-sub">
+      <span class="reveal-line">เลือกแบบบ้าน ขอใบเสนอราคา ติดตามงานก่อสร้าง</span>
+      <span class="reveal-line">ทุกอย่างในที่เดียว</span>
+    </p>
+
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{% url 'catalog:house_design_list' %}">เริ่มต้นเลย</a>
+      <a class="btn btn-outline" href="{% url 'quotes:quote_add' %}">ขอใบเสนอราคา</a>
+    </div>
+  </div>
+
+  <div class="hero-grid">
+    <div class="card">
+      <div class="card-title">📋 เลือกแบบ</div>
+      <div class="card-text">ดูแบบบ้านและแปลน</div>
+    </div>
+    <div class="card">
+      <div class="card-title">💰 ขอราคา</div>
+      <div class="card-text">ส่งคำขอและติดตามสถานะ</div>
+    </div>
+    <div class="card">
+      <div class="card-title">🏗️ ติดตามงาน</div>
+      <div class="card-text">ดูความคืบหน้าแบบเรียลไทม์</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="section-title">บริการของเรา</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="card-title">📚 Catalog แบบบ้าน</div>
+      <div class="card-text">แบบบ้านหลากหลาย พร้อมรายละเอียดและแปลนครบถ้วน</div>
+    </div>
+    <div class="card">
+      <div class="card-title">📝 ใบเสนอราคา</div>
+      <div class="card-text">ประเมินราคาฟรี รวดเร็ว โปร่งใส</div>
+    </div>
+    <div class="card">
+      <div class="card-title">📊 ติดตามโครงการ</div>
+      <div class="card-text">อัปเดตความคืบหน้าพร้อมรูปภาพ</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="section-title">ขั้นตอนง่ายๆ เพียง 3 ขั้น</h2>
+  <div class="card">
+    <div class="card-text" style="font-size: 1.1rem; line-height: 2;">
+      <strong>1.</strong> เลือกแบบบ้านที่ชอบ<br>
+      <strong>2.</strong> ส่งคำขอใบเสนอราคา<br>
+      <strong>3.</strong> ติดตามงานก่อสร้าง
+    </div>
+  </div>
+</section>
+{% endblock %}

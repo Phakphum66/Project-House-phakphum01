@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}เข้าสู่ระบบ{% endblock %}
+
+{% block content %}
+  <div class="page-head">
+    <div>
+      <h1 class="page-title">เข้าสู่ระบบ</h1>
+      <p class="page-sub">เพื่อขอออกแบบ ขอใบเสนอราคา และติดตามงานก่อสร้าง</p>
+    </div>
+  </div>
+
+  <div class="card card-narrow">
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <div class="actions">
+        <button class="btn btn-primary" type="submit">เข้าสู่ระบบ</button>
+        <a class="btn btn-outline" href="{% url 'accounts:register' %}">สมัครสมาชิก</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}

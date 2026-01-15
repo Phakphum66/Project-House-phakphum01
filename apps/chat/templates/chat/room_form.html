@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}สร้างห้องแชท{% endblock %}
+
+{% block content %}
+  <div class="page-head">
+    <div>
+      <h1 class="page-title">สร้างห้องแชท</h1>
+      <p class="page-sub">ตั้งชื่อห้องเพื่อเริ่มต้นการสนทนา</p>
+    </div>
+    <div>
+      <a class="btn btn-outline" href="{% url 'chat:room_list' %}">กลับรายการ</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="btn btn-primary" type="submit">สร้าง</button>
+    </form>
+  </div>
+{% endblock %}

@@ -1,0 +1,7 @@
+มีการส่งงานออกแบบใหม่ในระบบ
+
+ผู้ใช้: {{ user.username }}
+ชื่อ: {{ design.name }}
+รายละเอียด: {{ design.description }}
+
+ดูรายการงานออกแบบ: {{ designs_list_url }}
